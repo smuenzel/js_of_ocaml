@@ -89,6 +89,7 @@ let config_keys target =
       ; get = Config.Flag.use_js_string
       ; set = Config.Flag.set "use-js-string"
       }
+  ; Bool_key { name = "wasi"; get = Config.Flag.wasi; set = Config.Flag.set "wasi" }
   ; Bool_key
       { name = "toplevel"; get = Config.Flag.toplevel; set = Config.Flag.set "toplevel" }
   ]
