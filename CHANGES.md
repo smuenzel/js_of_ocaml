@@ -6,6 +6,7 @@
 * Runtime/wasm: faster conversion of small JavaScript strings to Wasm (#2124)
 * Compiler: improved shape computation (#2198)
 * Add the --build-config and --apply-build-config flags (#2177)
+* Wasm_of_ocaml: alternative effect implementation based on the Stack Switching proposal (#2189)
 
 ## Bug fixes
 * Compiler/wasm: fix int division return type to Unnormalized (#2197)
