@@ -3061,7 +3061,12 @@ module Reloc = struct
         let patch name = gen_patch_int code pos name in
         match reloc with
         | ((Reloc_getglobal id) [@if ocaml_version < (5, 2, 0)]) ->
-            patch (next (Glob_compunit (Ident.name id)))
+            let gn =
+              if Ident.is_predef id
+              then Glob_predef (Ident.name id)
+              else Glob_compunit (Ident.name id)
+            in
+            patch (next gn)
         | ((Reloc_setglobal id) [@if ocaml_version < (5, 2, 0)]) ->
             patch (next (Glob_compunit (Ident.name id)))
         | ((Reloc_getcompunit (Compunit id)) [@if ocaml_version >= (5, 2, 0)]) ->
