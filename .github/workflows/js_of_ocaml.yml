@@ -66,8 +66,8 @@ jobs:
             skip-doc: false
           - os: ubuntu-latest
             os-name: Ubuntu
-            ocaml-name: "5.5.0~alpha1"
-            ocaml-compiler: "ocaml-compiler.5.5.0~alpha1"
+            ocaml-name: "5.5.0~alpha3"
+            ocaml-compiler: "ocaml-compiler.5.5.0~alpha3"
             skip-effects: false
             skip-test: false
             skip-doc: true
@@ -136,7 +136,7 @@ jobs:
           ocaml-compiler: ${{ matrix.ocaml-compiler }}
 
       - run: opam repo add alpha git+https://github.com/kit-ty-kate/opam-alpha-repository.git
-        if: contains( matrix.ocaml-compiler, 'alpha1')
+        if: contains( matrix.ocaml-compiler, 'alpha3')
 
       # Work-around a race between reinstalling mingw-w64-shims
       # (because of conf-pkg-config optional dep) and installing other
