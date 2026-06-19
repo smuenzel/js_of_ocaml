@@ -133,6 +133,8 @@ module HofM (M: Map.S) : Hashtbl.SeededS with type key = M.key =
     let find = Hashtbl.find
     let find_opt = Hashtbl.find_opt
     let find_all = Hashtbl.find_all
+    let find_and_replace = Hashtbl.find_and_replace
+    let find_and_remove = Hashtbl.find_and_remove
     let replace = Hashtbl.replace
     let mem = Hashtbl.mem
     let iter = Hashtbl.iter
